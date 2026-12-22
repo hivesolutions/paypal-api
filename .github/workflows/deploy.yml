@@ -11,18 +11,30 @@ jobs:
         python-version: [3.15]
     runs-on: ubuntu-latest
     container: python:${{ matrix.python-version }}
+
     steps:
-      - uses: actions/checkout@v4
-      - run: python --version
-      - run: pip install -r requirements.txt
-      - run: |
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Show Python version
+        run: python --version
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check formatting
+        if: matrix.python-version == '3.15'
+        run: |
           pip install black
           black . --check
-        if: matrix.python-version == '3.15'
-      - run: |
+
+      - name: Run tests
+        run: |
           pip install pytest
           pytest
-      - run: |
+
+      - name: Build and publish to PyPI
+        run: |
           pip install twine build
           python -m build
           python -m twine upload -u ${PYPI_USERNAME} -p ${PYPI_PASSWORD} dist/*
