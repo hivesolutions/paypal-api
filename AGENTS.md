@@ -48,7 +48,7 @@ pytest
 - Always update `CHANGELOG.md` according to semantic versioning, mentioning your changes in the unreleased section.
 - Write commit messages using [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 - Never bump the internal package version in `setup.py`. This is handled by the release process.
-- Python files use CRLF as the line ending.
+- Python files use LF as the line ending.
 - The implementation should be done in Python 2.7+ and compatible with Python 3.13.
 - No type annotations should exist in the `.py` files and if they exist they should be isolated in the `.pyi` files.
 - The style should respect the black formatting.
@@ -110,7 +110,7 @@ Before committing, ensure that the following operations items check:
 - [ ] Tests pass: `pytest`
 - [ ] CHANGELOG.md is updated in [Unreleased] section
 - [ ] No debugging print statements or commented-out code
-- [ ] CRLF line endings are preserved
+- [ ] LF line endings are preserved
 - [ ] No type annotations in .py files (use .pyi if needed)
 
 ## New Release
